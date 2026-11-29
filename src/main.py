@@ -62,6 +62,7 @@ async def main() -> None:
         use_captions = inp.get('useCaptions', True)
         include_segments = inp.get('includeSegments', True)
         max_minutes = int(inp.get('maxDurationMinutes') or 30)
+        fail_on_error = bool(inp.get('failOnError'))
 
         if not urls:
             await Actor.fail(status_message='Add at least one video link in "Video links".')
@@ -144,4 +145,9 @@ async def main() -> None:
                 shutil.rmtree(workdir, ignore_errors=True)
 
         await Actor.set_value('OUTPUT', {'transcribed': done, 'failed': failed, 'noSpeech': silent, 'requested': len(urls)})
-        await Actor.set_status_message(f'Done: {done} transcribed, {silent} without speech, {failed} failed.')
+        summary = f'Done: {done} transcribed, {silent} without speech, {failed} failed.'
+        if fail_on_error and failed:
+            # For scheduled health checks: surface a broken platform as a failed run.
+            await Actor.fail(status_message=summary)
+            return
+        await Actor.set_status_message(summary)

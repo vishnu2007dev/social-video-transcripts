@@ -61,6 +61,12 @@
             "maximum": 240,
             "default": 30,
             "description": "Protects your budget from unexpectedly long videos. Skipped videos are not charged."
+        },
+        "failOnError": {
+            "title": "Fail the run if any video fails",
+            "type": "boolean",
+            "default": false,
+            "description": "Normally a run still succeeds when some links fail. Turn this on for monitoring, so any failed link marks the run as failed."
         }
     }
 }
