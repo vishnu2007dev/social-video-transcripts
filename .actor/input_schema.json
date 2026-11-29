@@ -1,0 +1,66 @@
+{
+    "title": "Social Video Transcripts input",
+    "type": "object",
+    "schemaVersion": 1,
+    "required": [
+        "videoUrls"
+    ],
+    "properties": {
+        "videoUrls": {
+            "title": "Video links",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Public video links: Facebook reels, videos and fb.watch links, X (Twitter) posts with video, LinkedIn video posts. Public TikTok videos work too.",
+            "prefill": [
+                "https://x.com/SpaceX/status/2121715216597827756"
+            ]
+        },
+        "language": {
+            "title": "Spoken language",
+            "type": "string",
+            "editor": "textfield",
+            "description": "Two letter code such as en, es, de, hi. Leave empty to detect it automatically."
+        },
+        "translateToEnglish": {
+            "title": "Translate to English",
+            "type": "boolean",
+            "default": false,
+            "description": "Output an English translation instead of the original language."
+        },
+        "quality": {
+            "title": "Accuracy",
+            "type": "string",
+            "editor": "select",
+            "enum": [
+                "standard",
+                "high"
+            ],
+            "enumTitles": [
+                "Standard: fast, good for clear speech",
+                "High: better with accents, music or noise (extra per minute)"
+            ],
+            "default": "standard",
+            "description": "High accuracy uses a larger speech model and costs a little more per minute."
+        },
+        "useCaptions": {
+            "title": "Use platform captions when available",
+            "type": "boolean",
+            "default": true,
+            "description": "If the platform already has captions (common on LinkedIn), use them: faster and exact. Turn off to always run speech recognition."
+        },
+        "includeSegments": {
+            "title": "Include timestamped segments",
+            "type": "boolean",
+            "default": true,
+            "description": "Add the transcript split into timed segments (start and end in seconds), for subtitles or quoting."
+        },
+        "maxDurationMinutes": {
+            "title": "Skip videos longer than (minutes)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240,
+            "default": 30,
+            "description": "Protects your budget from unexpectedly long videos. Skipped videos are not charged."
+        }
+    }
+}

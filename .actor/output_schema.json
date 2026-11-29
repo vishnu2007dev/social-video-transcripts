@@ -1,0 +1,19 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Social Video Transcripts output",
+    "description": "One item per video: transcript, timestamped segments, language and video metadata.",
+    "properties": {
+        "transcripts": {
+            "type": "string",
+            "title": "Transcripts",
+            "description": "One item per video link with the transcript, segments, language, duration, title, author and engagement counts. Failed links have status failed and an error, and are not charged.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run summary",
+            "description": "How many videos were transcribed and how many failed.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+        }
+    }
+}

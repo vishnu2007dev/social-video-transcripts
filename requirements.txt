@@ -1,0 +1,6 @@
+apify==4.3.0
+faster-whisper==1.2.1
+numpy==2.5.5
+# Not pinned on purpose: each build picks up the newest release, which
+# keeps up with changes on Facebook, X and LinkedIn.
+yt-dlp

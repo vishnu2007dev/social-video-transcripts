@@ -1,0 +1,60 @@
+{
+    "actorSpecification": 1,
+    "views": {
+        "overview": {
+            "title": "Transcripts",
+            "transformation": {
+                "fields": [
+                    "status",
+                    "platform",
+                    "title",
+                    "author",
+                    "durationSeconds",
+                    "language",
+                    "transcript",
+                    "viewCount",
+                    "url",
+                    "error"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "status": {
+                        "label": "Status"
+                    },
+                    "platform": {
+                        "label": "Platform"
+                    },
+                    "title": {
+                        "label": "Title"
+                    },
+                    "author": {
+                        "label": "Author"
+                    },
+                    "durationSeconds": {
+                        "label": "Seconds",
+                        "format": "number"
+                    },
+                    "language": {
+                        "label": "Language"
+                    },
+                    "transcript": {
+                        "label": "Transcript"
+                    },
+                    "viewCount": {
+                        "label": "Views",
+                        "format": "number"
+                    },
+                    "url": {
+                        "label": "Link",
+                        "format": "link"
+                    },
+                    "error": {
+                        "label": "Error"
+                    }
+                }
+            }
+        }
+    }
+}

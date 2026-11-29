@@ -1,0 +1,14 @@
+{
+    "actorSpecification": 1,
+    "name": "social-video-transcripts",
+    "title": "Social Video Transcripts: Facebook, X & LinkedIn to Text",
+    "description": "Turn Facebook reels and videos, X (Twitter) videos and LinkedIn videos into text. Full transcript, timestamps, language and video stats. Pay only for transcripts that succeed. No login, no API keys.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}
